@@ -4,6 +4,7 @@ $s = settings();
 $authorId = (int)($_SESSION['participant_id'] ?? 0);
 $author = participant_by_id($authorId);
 if (!$author || !$author['active']) redirect('index.php');
+if ($s['results_released']) redirect('done.php');
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();

@@ -48,6 +48,17 @@ This is v2 — a security and reliability pass over v1, plus UX and admin improv
 - Use "Reset comments only" before starting the real activity if you ran a test.
 - Sign in to `/admin/login.php` on the laptop/browser you'll use for the projector **before** the event — Reveal mode and Printable results now require an admin session.
 
+## Personal results (each participant's own comments)
+
+Once the exercise is over, open the dashboard and click **Release results to
+participants** (in the "Personal results" card). From that point on, anyone
+who refreshes their phone (they'll be sitting on `done.php`, whether they
+finished commenting on everyone or not) sees just the comments other people
+wrote about *them* — never anyone else's — with a "Print / Save as PDF"
+button so they can keep a copy. Un-release at any time to hide it again;
+nothing is deleted, it's purely a visibility toggle stored in
+`game_settings.results_released`.
+
 ## What changed from v1
 
 - **Fixed a data-loss bug**: `admin/reset.php` used to wipe all comments on any request, including a plain `GET` (no method check, and the CSRF check only ran for `POST`). It now requires `POST` + a valid CSRF token, runs in a transaction, and the dashboard button stays disabled until you type `RESET`.

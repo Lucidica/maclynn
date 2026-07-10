@@ -40,6 +40,7 @@ function settings(): array {
         'anonymous_mode' => 1,
         'allow_skip' => 1,
         'game_active' => 0,
+        'results_released' => 0,
     ];
     $stmt = db()->query('SELECT * FROM game_settings WHERE id = 1');
     $row = $stmt->fetch();
@@ -154,6 +155,16 @@ function participant_progress_rows(): array {
         $r['status'] = $r['done'] === 0 ? 'not_started' : ($r['done'] >= $r['total'] ? 'done' : 'in_progress');
     }
     return $rows;
+}
+
+/** Comments received by one participant, for their own personal results view. */
+function comments_received_by(int $participantId, bool $includeAuthorName): array {
+    $sql = $includeAuthorName
+        ? 'SELECT c.comment_text, a.name AS author_name FROM comments c JOIN participants a ON a.id = c.author_participant_id WHERE c.target_participant_id = ? AND c.skipped = 0 ORDER BY c.created_at'
+        : 'SELECT c.comment_text FROM comments c WHERE c.target_participant_id = ? AND c.skipped = 0 ORDER BY c.created_at';
+    $stmt = db()->prepare($sql);
+    $stmt->execute([$participantId]);
+    return $stmt->fetchAll();
 }
 
 // --- Device claim: a lightweight guard against picking the wrong name on a

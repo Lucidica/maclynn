@@ -37,6 +37,16 @@ admin_header('Pass The Paper Admin', 'dashboard');
   </tbody></table>
 </div>
 <div class="card">
+  <h2>Personal results</h2>
+  <?php if ($s['results_released']): ?>
+    <p class="notice">Released — everyone can now refresh their own phone to see just the comments written about them (nobody sees anyone else's).</p>
+    <form method="post" action="release.php"><?=csrf_field()?><input type="hidden" name="state" value="0"><button class="btn secondary" type="submit">Un-release (hide again)</button></form>
+  <?php else: ?>
+    <p class="muted">Until you release results, participants who are done just see a "you're finished" message. Release once the exercise has wrapped up and everyone (or enough people) has finished — each person will only ever see their own comments.</p>
+    <form method="post" action="release.php"><?=csrf_field()?><input type="hidden" name="state" value="1"><button class="btn" type="submit">Release results to participants</button></form>
+  <?php endif; ?>
+</div>
+<div class="card">
   <h2>Reset</h2>
   <p class="muted">Only use this before the real activity starts, or between test runs. This cannot be undone.</p>
   <form method="post" action="reset.php" data-reset-form>
