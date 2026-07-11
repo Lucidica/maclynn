@@ -38,6 +38,7 @@ render_head('Reveal - Pass The Paper', 'assets/app.css', 'reveal');
 ?>
 <div class="wrap">
 <div class="card">
+<?=brand_logo('assets/')?>
 <?php if(!$target): ?><h1>No participants</h1><?php else: ?>
 <div class="reveal-position no-print"><?=h($idx + 1)?> of <?=h($count)?></div>
 <div class="reveal-name"><?=h($target['name'])?></div>

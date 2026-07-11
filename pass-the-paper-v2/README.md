@@ -48,6 +48,15 @@ This is v2 — a security and reliability pass over v1, plus UX and admin improv
 - Use "Reset comments only" before starting the real activity if you ran a test.
 - Sign in to `/admin/login.php` on the laptop/browser you'll use for the projector **before** the event — Reveal mode and Printable results now require an admin session.
 
+## Branding
+
+The app uses Lucidica's actual brand blue (`#3053fe`), navy (`#14192e`), the
+Lucidica wordmark/icon, and Open Sans — pulled from lucidica.co.uk. The logo
+(`assets/img/lucidica-logo.webp`), favicons, and the Open Sans font file are
+bundled locally rather than loaded from Google Fonts or the Lucidica site at
+runtime, so the app still has zero external dependencies and keeps working
+if venue wifi is patchy or a phone is offline for a moment mid-load.
+
 ## Personal results (each participant's own comments)
 
 Once the exercise is over, open the dashboard and click **Release results to

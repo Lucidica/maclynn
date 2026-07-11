@@ -25,7 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $lockedFor === 0) {
 }
 render_head('Admin login', '../assets/app.css');
 ?>
-<div class="wrap"><div class="card">
+<div class="wrap"><div class="card hero">
+<?=brand_logo('../assets/')?>
 <h1>Admin login</h1>
 <?php if($error): ?><div class="error"><?=h($error)?></div><?php endif; ?>
 <?php if($lockedFor > 0): ?>

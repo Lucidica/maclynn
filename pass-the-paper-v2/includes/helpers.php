@@ -207,18 +207,28 @@ function release_claim(int $id): void {
 
 function render_head(string $title, string $cssPath = 'assets/app.css', string $bodyClass = ''): void {
     $class = $bodyClass !== '' ? ' class="' . h($bodyClass) . '"' : '';
+    $assetBase = rtrim(dirname($cssPath), '/') . '/';
+    if ($assetBase === './') $assetBase = '';
     echo '<!doctype html><html lang="en-GB"><head>';
     echo '<meta charset="utf-8">';
     echo '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">';
-    echo '<meta name="theme-color" content="#2b2620">';
+    echo '<meta name="theme-color" content="#14192e">';
     echo '<meta name="robots" content="noindex, nofollow">';
     echo '<title>' . h($title) . '</title>';
+    echo '<link rel="icon" href="' . h($assetBase) . 'img/favicon-32.png" sizes="32x32">';
+    echo '<link rel="apple-touch-icon" href="' . h($assetBase) . 'img/favicon-192.png">';
+    echo '<link rel="preload" href="' . h($assetBase) . 'fonts/open-sans.woff2" as="font" type="font/woff2" crossorigin>';
     echo '<link rel="stylesheet" href="' . h($cssPath) . '">';
     echo '</head><body' . $class . '>';
 }
 
 function render_foot(string $jsPath = 'assets/app.js'): void {
     echo '<script src="' . h($jsPath) . '" defer></script></body></html>';
+}
+
+function brand_logo(string $assetBase = 'assets/', string $extraClass = ''): string {
+    $class = trim('brand-logo ' . $extraClass);
+    return '<img class="' . h($class) . '" src="' . h($assetBase) . 'img/lucidica-logo.webp" alt="Lucidica" width="150" height="33">';
 }
 
 function page_header(string $title, string $bodyClass = ''): void {

@@ -31,7 +31,8 @@ $participants = active_participants();
 ?>
 <div class="wrap hero">
   <div class="card">
-    <div class="logo">📄 <?=h($s['title'] ?? 'Pass The Paper')?></div>
+    <?=brand_logo()?>
+    <div class="logo"><?=h($s['title'] ?? 'Pass The Paper')?></div>
     <p class="sub">A quick, kind, slightly chaotic Lucidica appreciation game.</p>
     <?php if ($error): ?><div class="error"><?=h($error)?></div><?php endif; ?>
     <?php if ($warning): ?>

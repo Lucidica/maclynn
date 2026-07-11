@@ -16,6 +16,7 @@ page_header('Done - Pass The Paper');
 ?>
 <div class="wrap hero">
   <div class="card">
+    <?=brand_logo()?>
     <?php if ($s['results_released'] && $author): ?>
       <div class="logo">💌 Your comments</div>
       <p class="sub">Here’s what people wrote about <?=h($author['name'])?> — just for you, nobody else can see this list.</p>

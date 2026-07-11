@@ -1,7 +1,7 @@
 <?php
 function admin_header(string $title, string $active = ''): void {
     render_head($title, '../assets/app.css', 'admin');
-    echo '<div class="wrap"><h1>' . h($title) . '</h1><div class="admin-nav">';
+    echo '<div class="wrap">' . brand_logo('../assets/', 'small') . '<h1>' . h($title) . '</h1><div class="admin-nav">';
     $links = [
         'dashboard' => ['index.php', 'Dashboard'],
         'participants' => ['participants.php', 'Participants'],

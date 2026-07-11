@@ -11,6 +11,7 @@ page_header('Printable results');
   <a class="btn small secondary" href="admin/results.php">Back to results</a>
   <a class="btn small secondary" href="?skipEmpty=<?= $skipEmpty ? 0 : 1 ?>"><?= $skipEmpty ? 'Show everyone' : 'Hide people with no comments' ?></a>
 </div>
+<?=brand_logo('assets/', 'small')?>
 <h1><?=h($s['title'] ?? APP_NAME)?> — Results</h1>
 <p class="muted no-print">Generated <?=h(date('j M Y, H:i'))?></p>
 <?php foreach(active_participants() as $target):
